@@ -25,7 +25,7 @@ env:
 jobs:
   # ── 1. Build frontend once, share as artifact (for Web CLI) ──
   build-frontend:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
 
@@ -323,7 +323,7 @@ jobs:
   # ── 3. Create GitHub Release ──
   release:
     needs: [build-binary, build-desktop-app]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
 
@@ -415,7 +415,7 @@ jobs:
   # ── 4. Update Homebrew Formula ──
   update-homebrew:
     needs: release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
         with:

@@ -16,7 +16,7 @@ env:
 
 jobs:
   build-ui:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -68,7 +68,7 @@ jobs:
           cache-to: type=gha,scope=build-ui,mode=max
 
   build-docreader:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Free Disk Space
         uses: jlumbroso/free-disk-space@main
@@ -117,7 +117,7 @@ jobs:
           cache-to: type=gha,scope=build-docreader,mode=max
 
   build-sandbox:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -256,7 +256,7 @@ jobs:
           retention-days: 1
 
   merge:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs:
       - build-app
     steps:
