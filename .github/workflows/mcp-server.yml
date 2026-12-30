@@ -32,7 +32,7 @@ permissions:
 jobs:
   test:
     name: Test (Python ${{ matrix.python-version }})
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,7 +60,7 @@ jobs:
   build:
     name: Build sdist + wheel
     needs: test
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     # Build on push to main, manual runs, and release tags — but never on PRs.
     if: github.event_name != 'pull_request'
     defaults:
@@ -96,7 +96,7 @@ jobs:
   publish:
     name: Publish to PyPI
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     # Publish on push to main, manual runs (main/tags only), and release tags — never on PRs.
     if: >-
       github.event_name != 'pull_request' &&

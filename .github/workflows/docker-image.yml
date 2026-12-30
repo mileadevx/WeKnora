@@ -16,7 +16,7 @@ env:
 
 jobs:
   build-ui:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -68,7 +68,7 @@ jobs:
           cache-to: type=gha,scope=build-ui,mode=max
 
   build-docreader:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Free Disk Space
         uses: jlumbroso/free-disk-space@main
@@ -117,7 +117,7 @@ jobs:
           cache-to: type=gha,scope=build-docreader,mode=max
 
   build-sandbox:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -185,7 +185,7 @@ jobs:
           - arch: arm64
             platform: linux/arm64
             runs: ubuntu-24.04-arm
-    runs-on: ${{ matrix.runs }}
+    runs-on: ${{ matrix.runs == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runs == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runs }}
     timeout-minutes: 60
     steps:
       - name: Checkout code
@@ -256,7 +256,7 @@ jobs:
           retention-days: 1
 
   merge:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs:
       - build-app
     steps:

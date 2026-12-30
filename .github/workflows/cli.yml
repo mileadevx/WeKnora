@@ -29,7 +29,7 @@ permissions:
 jobs:
   test:
     name: test (${{ matrix.os }} / go ${{ matrix.go }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
